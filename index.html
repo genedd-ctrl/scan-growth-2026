@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026年扫描增长规划</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #1f2328;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+      line-height: 1.65;
+      font-size: 14px;
+      background: #fff;
+    }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    h2 { font-size: 20px; margin: 30px 0 10px; border-bottom: 2px solid #eaeef2; padding-bottom: 6px; }
+    h3 { font-size: 16px; margin: 18px 0 8px; }
+    p.meta { color: #57606a; margin: 0 0 18px; }
+    .card {
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      background: #f6f8fa;
+      font-size: 12px;
+    }
+    .card-list {
+      margin: 8px 0 0 0;
+      padding-left: 0;
+      list-style-position: inside;
+    }
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(280px, 1fr));
+      gap: 8px 12px;
+      margin: 10px 0 14px;
+    }
+    .kpi div {
+      border: 1px solid #d8dee4;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #d0d7de;
+      padding: 8px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th { background: #f6f8fa; }
+    ul { margin: 8px 0 10px 20px; }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      border: 1px solid #d0d7de;
+      margin-right: 6px;
+      color: #57606a;
+      background: #fff;
+    }
+    .warn {
+      border-left: 4px solid #cf222e;
+      background: #fff8f8;
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+    .ok {
+      border-left: 4px solid #1a7f37;
+      background: #f3fff6;
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+    .highlight {
+      border-left: 4px solid #9bbcf8;
+      background: #f5f9ff;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .highlight-list {
+      margin: 6px 0 0 0;
+      padding-left: 0;
+      list-style-position: inside;
+    }
+    .highlight-critical {
+      background: #ffe7e7;
+      color: #8a1118;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .quote-ref {
+      margin: 8px 0 12px;
+      padding: 8px 12px;
+      border-left: 3px solid #9aa4b2;
+      background: #f6f8fa;
+      color: #57606a;
+      font-size: 13px;
+    }
+    .panel {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0 16px;
+    }
+    .chart-panel {
+      height: 360px;
+      overflow: hidden;
+    }
+    .chart-panel canvas {
+      width: 100% !important;
+      height: 300px !important;
+      display: block;
+    }
+    code { background: #f6f8fa; padding: 1px 4px; border-radius: 4px; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <h1>2026年扫描增长规划（草稿）</h1>
+
+  <div class="card">
+    <span class="tag">背景</span>
+    在 2026 年，扫描业务如何基于“渠道质量优先 + 场景承接 + 分层运营 + 跨端协同”，在 Q2/Q3/Q4 分阶段实现可持续增长（活跃、留存、收入）
+  </div>
+  <div class="card">
+    <span class="tag">本次决策</span>
+    <ul class="card-list">
+      <li>决策1（资源投入）：确认资源投入以及协同内容</li>
+      <li>决策2（节奏与目标）：对齐落地手段与阶段目标</li>
+    </ul>
+  </div>
+
+  <h2>一、背景与关键数据发现（现状）</h2>
+  <div class="highlight">
+    <strong>结论：</strong>
+    <ul class="highlight-list">
+      <li>扫描业务并非“无增长”，当前处于流量波动与转化结构待优化阶段</li>
+      <li>运营策略将以“结构提效”为主；但在 PLG为主+OLG为辅 的框架下，增长上限主要由产品力决定，需持续推进产品力建设，并辅以增量投放等策略</li>
+    </ul>
+  </div>
+
+  <h3>1）大盘趋势</h3>
+  <p class="quote-ref">详细数据分析查看：<a href="./26年扫描增长规划-大盘分析-2026-04-26.html">26年扫描增长规划-大盘分析-2026-04-26.html</a></p>
+  <div class="kpi">
+    <div><strong>发现1（规模端约束）</strong><br>总扫描设备活跃从 2025-12 峰值 1016.5 万回落至 2026-03 的 806.4 万（约 -20.7%），说明当前引流与投流资源不足不是“体感问题”，而是已经体现在规模数据上的硬约束</div>
+    <div><strong>发现2（行为有基盘、转化未打通）</strong><br>有效使用活跃升至 408.2 万，导出/分享成功UV达 281.6 万，说明关键行为已形成，但价值向付费传导不足</div>
+    <div><strong>发现3（收入恢复但斜率不稳）</strong><br>收入在 2025-11 达 381.1 万高点，2026-03 为 341.5 万，恢复存在但未形成稳定上升通道。判断：当前增长靠运营拉动，缺乏产品自动化杠杆</div>
+    <div><strong>发现4（增长空间双向挤压）</strong><br>一端新增受限、另一端转化受限并存；当前核心矛盾已从“有没有动作”转为“有没有产品化杠杆”</div>
+  </div>
+  <div class="panel chart-panel">
+    <h3 style="margin-top:0">总盘趋势：扫描账号活跃 vs 收入</h3>
+    <canvas id="trendChart"></canvas>
+  </div>
+  <div class="panel chart-panel">
+    <h3 style="margin-top:0">漏斗效率趋势</h3>
+    <canvas id="effChart"></canvas>
+  </div>
+  <h3>2）渠道价值结构</h3>
+  <p class="quote-ref">详细数据分析查看：<a href="./扫描渠道LTV与价值分析_8月.html">扫描渠道LTV与价值分析_8月.html</a> ｜ <a href="./扫描渠道LTV与价值分析_9月.html">扫描渠道LTV与价值分析_9月.html</a></p>
+  <div class="kpi">
+    <div><strong>发现1（主战场已明确）</strong><br>明星渠道从 8 月的「新首页2024、应用服务、其他」扩展到 9 月新增「新建、稻壳相关、首页扫一扫」，说明高价值入口正在集中，季度资源应继续向高质量主阵地倾斜，优先保障曝光位、素材与实验位。</div>
+    <div><strong>发现2（低质流量可被改造）</strong><br>流量渠道由 8 月的「兜底、文字组件、稻壳相关」收敛到 9 月的「兜底、文字组件」，说明低质流量仍集中在少数入口，应将其作为 Q2~Q3 承接与转化实验的重点样本池。</div>
+    <div><strong>发现3（精品渠道是高价值试验田）</strong><br>精品渠道维持在「首页最近、PDF组件」等低规模高质量入口，量级有限但单位价值高，适合优先验证高 ARPU 策略，并沉淀可复制的定价与权益组合。</div>
+    <div><strong>发现4（核心矛盾是价值外溢）</strong><br>WPS/扫描 LTV 倍数持续在低质渠道偏高，说明扫描业务产出的价值仍在向其他场景外溢；本规划的关键不是继续加活动，而是提升扫描场景内的自变现与闭环承接能力。</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>分类</th>
+        <th>规则</th>
+        <th>8月渠道</th>
+        <th>9月渠道</th>
+        <th>辅助说明（对应发现）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span style="background:#e6f4ea;color:#1a7f37;padding:2px 6px;border-radius:3px;font-size:12px;font-weight:600">A-明星渠道</span></td>
+        <td>高规模 + 高质量 + 高转化</td>
+        <td>新首页2024, 应用服务, 其他</td>
+        <td>新首页2024, 新建, 应用服务, 其他, 稻壳相关, 首页扫一扫</td>
+        <td>高价值入口扩张，印证“主战场集中化”（发现1）</td>
+      </tr>
+      <tr>
+        <td><span style="background:#fff8e1;color:#8a6d0b;padding:2px 6px;border-radius:3px;font-size:12px;font-weight:600">B-潜力渠道</span></td>
+        <td>高规模 + 高质量 + 低转化</td>
+        <td>新建</td>
+        <td>—</td>
+        <td>潜力池波动，需持续观察转化承接策略有效性（发现2）</td>
+      </tr>
+      <tr>
+        <td><span style="background:#fff3cd;color:#856404;padding:2px 6px;border-radius:3px;font-size:12px;font-weight:600">C-流量渠道</span></td>
+        <td>高规模 + 低质量</td>
+        <td>兜底, 文字组件, 稻壳相关</td>
+        <td>兜底, 文字组件</td>
+        <td>流量入口仍以低质承接为主，是改造优先区（发现2）</td>
+      </tr>
+      <tr>
+        <td><span style="background:#e3f2fd;color:#0d47a1;padding:2px 6px;border-radius:3px;font-size:12px;font-weight:600">D-精品渠道</span></td>
+        <td>低规模 + 高质量</td>
+        <td>首页扫一扫, 首页最近, PDF组件</td>
+        <td>首页最近, PDF组件</td>
+        <td>规模收敛但质量稳定，适合作为高ARPU试验田（发现3）</td>
+      </tr>
+      <tr>
+        <td><span style="background:#f5f5f5;color:#666666;padding:2px 6px;border-radius:3px;font-size:12px;font-weight:600">E-长尾渠道</span></td>
+        <td>低规模 + 低质量</td>
+        <td>系统入口, 表格组件, 投流, 演示组件</td>
+        <td>系统入口, 投流, 表格组件, 演示组件, 用增</td>
+        <td>长尾分散且新增低质来源，强化“价值外溢”风险（发现4）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3）结构性问题总结</h3>
+  <ul>
+    <li><strong>问题A（渠道）</strong>：规模与质量分化明显，短期应考虑“渠道质量优先于规模”,长期仍需要解决产品力与高质量流量来源</li>
+    <li><strong>问题B（承接与转化）</strong>：高拉新低留存渠道在“首日承接 + 转化链路”存在断层；策略虽有实践，但未形成统一组件化与跨渠道复用，新增沉淀和转化效率受限</li>
+    <li><strong>问题C（协同）</strong>：多方协作中存在目标-抓手-资源错配（投放、产品、任务中心、扫描侧联动成本高）</li>
+    <li><span class="highlight-critical">问题D（产品力）</span>：增长动作必须建立在稳定且有竞争力的产品力（产品能力）上；若产品核心体验与关键功能不足，即使活动和运营加码也难形成长期留存与持续变现</li>
+  </ul>
+
+  <h3>4）问题-动作映射</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>结构性问题</th>
+        <th>对应动作</th>
+        <th>预期结果</th>
+        <th>验收口径（季度）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>问题A（渠道）</td>
+        <td>渠道分层经营盘 + 明星渠道资源倾斜</td>
+        <td>高质量渠道贡献占比提升，资源投放更聚焦</td>
+        <td>A（明星渠道）/D（精品渠道） 类渠道活跃占比、贡献收入占比</td>
+      </tr>
+      <tr>
+        <td>问题B（承接与转化）</td>
+        <td>承接与转化一体化改造（引导、权益、模板、转化弹层联动AB）</td>
+        <td>新增沉淀提升，首日到付费链路更顺畅</td>
+        <td>分渠道10日/30日转化率、ARPPU</td>
+      </tr>
+      <tr>
+        <td>问题C（协同）</td>
+        <td>目标-抓手-责任人对齐清单 + 季度节奏里程碑管理</td>
+        <td>减少返工与扯皮，提升推进确定性</td>
+        <td>里程碑按期达成率、跨团队阻塞时长</td>
+      </tr>
+      <tr>
+        <td>问题D（产品力）</td>
+        <td>核心链路体验优化 + 关键功能完成率提升</td>
+        <td>提升长期留存与持续变现上限</td>
+        <td>深度使用渗透率、AI创新应用</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>二、Q2 / Q3 / Q4 分季度落地方案</h2>
+
+  <h3>Q2（4-6月）：先做“结构提效”——渠道分层运营与承接补齐</h3>
+  <ul>
+    <li><strong>动作1：明星渠道资源倾斜</strong>：优先保障新首页2024/新建/应用服务等渠道首屏入口、素材更新频率与实验位</li>
+    <li><strong>动作2：承接与转化一体化改造</strong>：对兜底/文字组件等渠道统一推进“首日引导 + 试用权益 + 场景模板 + 转化弹层”联动AB，围绕导出/分享成功UV触点优化文案、频控与路径，目标同时提升留存与转化</li>
+    <li><span class="highlight-critical">动作3：活动价值放大</span>：将大促与节点活动纳入常态增长体系，按“活动曝光-参与-留存-付费回收”全链路评估，优先沉淀可复用活动模型，而非一次性冲量</li>
+    <li><span class="highlight-critical">动作4：AI功能原生增长</span>：产品本身核心价值由AI创造，运营辅助手段助力用户发现和使用AI功能 （如：截图办公的超前体验激发用户裂变体验等）</li>
+  </ul>
+  <div class="ok">
+    Q2 里程碑：形成“渠道分层 + 承接与转化实验 + 承接与转化组件”的最小可复用体系，为 Q3 放量做准备。
+  </div>
+
+  <h3>Q3（7-9月）：再做“规模放大”——复制明星渠道打法，提升中腰部渠道效率</h3>
+  <ul>
+    <li><strong>动作1：渠道提质分治</strong>：沉淀“入口样式、素材策略、权益组合、频控规则”并复制到同类渠道，同时将低转化或低LTV渠道拆分为“流量问题 vs 体验问题”两类，分治优化提效</li>
+    <li><span class="highlight-critical">动作2：跨端承接试点</span>：与 PC 侧联动“扫描库/文档管理”场景，验证跨端对留存与付费的拉动</li>
+    <li><span class="highlight-critical">动作3：任务中心×新手地图联动</span>：按用户分层（新客/低活跃/临期）配置任务，把新手地图路径与任务激励打通，强化上手到转化的主题化闭环</li>
+  </ul>
+  <div class="ok">
+    Q3 里程碑：高质量渠道贡献持续扩大，形成“可规模复制”的增长引擎。
+  </div>
+
+  <h3>Q4（10-12月）：做“年度收口与增长飞轮固化”——经营化与预算闭环</h3>
+  <ul>
+    <li><strong>动作1：预算向高 ROI 渠道重分配</strong>：以渠道 LTV365 与回收周期作为预算门槛，淘汰低质投放。</li>
+    <li><span class="highlight-critical">动作2：增长-营收联合战役</span>：结合双11/年末活动，做分层定价与权益打包，兼顾收入与留存。</li>
+    <li><strong>动作3：模型化AI决策</strong>：构建“渠道价值评分卡”（规模、质量、转化、回收周期）驱动月度排期。</li>
+    <li><strong>动作4：2027 规划输入</strong>：沉淀全年实验结论，输出下一年优先级（入口、承接、跨端、商业化）。</li>
+  </ul>
+  <div class="ok">
+    Q4 里程碑：把“单点战术”变成“可经营系统”，完成增长体系化闭环。
+  </div>
+
+  <h2>三、风险与不确定性</h2>
+  <div class="warn">
+    <ul>
+      <li>从增长归因角度看，当前的增长模型存在结构性缺陷：运营动作是‘推力’，而产品抓手是‘拉力’；若长期没有产品力新增能力，用户规模一旦呈指数级增长，这种模式的边际成本将非线性上升，且转化效率会逐级衰减，导致目标难以兑现</li>
+      <li>当前引流&投流资源缺失，新增规模上限被锁定；同时促转化手段受限，转化率无法通过运营杠杆提升，增长空间也会面临挤压</li>
+    </ul>
+  </div>
+
+  <h2>四、资源诉求（按能力模块）</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>模块</th>
+        <th>所需资源</th>
+        <th>用途</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>产品协同</td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>运营协同</td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>投放协同</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <span class="tag">补充说明</span>
+    本规划重点聚焦运营增长可控抓手（渠道经营、承接策略、转化链路、协同机制），并以跨团队协同为前提推进落地。涉及产品能力建设的事项由产品与研发团队主责，运营团队将围绕共同目标开展风险管理、节奏对齐与协同推进，确保季度目标稳定达成。
+  </div>
+
+  <script>
+    const months = ["2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03"];
+    const scanAccount = [4032820,4545868,6197847,6306637,6406687,7123225,6915686,6669997,8214700,8355755,7384295,8819695,7426575,4393014,7628814];
+    const effective = [10538,14934,21929,3251869,3213039,3594446,2956204,2846780,3890065,3625605,3904163,4118921,3550482,2241022,4081685];
+    const exportUv = [10538,14934,21929,2276353,2218358,2487991,2167796,2078430,2755996,2478279,2664193,2770225,2417793,1597215,2816484];
+    const payTotal = [131143,142268,164609,155795,152579,142691,128972,133227,165540,161336,165372,176697,154759,127066,163306];
+    const revTotal = [2447588,2802126,3284254,3018353,3080812,3171762,2929672,3014293,3428675,3446556,3811114,3452379,3030933,2482847,3415220];
+    const effRate = effective.map((v, i) => scanAccount[i] ? (v / scanAccount[i] * 100) : 0);
+    const exportRate = exportUv.map((v, i) => scanAccount[i] ? (v / scanAccount[i] * 100) : 0);
+    const payRate = payTotal.map((v, i) => scanAccount[i] ? (v / scanAccount[i] * 100) : 0);
+    const monthsEff = months.slice(3);
+    const effRateFiltered = effRate.slice(3);
+    const exportRateFiltered = exportRate.slice(3);
+    const payRateFiltered = payRate.slice(3);
+
+    new Chart(document.getElementById("trendChart"), {
+      type: "line",
+      data: {
+        labels: months,
+        datasets: [
+          { label: "扫描账号活跃", data: scanAccount, borderColor: "#2563eb", backgroundColor: "#2563eb22", tension: 0.25 },
+          { label: "收入-总", data: revTotal, borderColor: "#dc2626", backgroundColor: "#dc262622", tension: 0.25 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        scales: {
+          y: { ticks: { callback: (v) => (v / 10000).toFixed(0) + "万" } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById("effChart"), {
+      type: "line",
+      data: {
+        labels: monthsEff,
+        datasets: [
+          { label: "有效使用率", data: effRateFiltered, borderColor: "#16a34a", backgroundColor: "#16a34a22", tension: 0.25 },
+          { label: "导出率（导出/账号活跃）", data: exportRateFiltered, borderColor: "#7c3aed", backgroundColor: "#7c3aed22", tension: 0.25 },
+          { label: "付费率（付费/账号活跃）", data: payRateFiltered, borderColor: "#ea580c", backgroundColor: "#ea580c22", tension: 0.25 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        scales: {
+          y: {
+            ticks: { callback: (v) => v.toFixed(1) + "%" }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
