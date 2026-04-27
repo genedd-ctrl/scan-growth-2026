@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新西兰南岛自驾行程</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a1628;
+    font-family: 'Noto Sans SC', sans-serif;
+    color: #e8e0d4;
+  }
+
+  .poster {
+    width: 1200px;
+    margin: 0 auto;
+    background: linear-gradient(175deg, #0d1f3c 0%, #0a1628 30%, #101d33 60%, #0c1a2e 100%);
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 60px;
+  }
+
+  .poster::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 600px;
+    background: 
+      radial-gradient(ellipse 800px 400px at 20% 10%, rgba(56, 132, 174, 0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 300px at 80% 20%, rgba(74, 144, 120, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .poster::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .header {
+    position: relative; z-index: 2;
+    padding: 50px 80px 36px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .header-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  .flag-badge {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 40px;
+    padding: 8px 20px 8px 12px;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    color: #7eb8c9; font-weight: 500;
+  }
+
+  .flag-dot {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: linear-gradient(135deg, #1a3a5c, #2d6a8a);
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+  }
+
+  .date-badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; color: #8a9bb5; letter-spacing: 1.5px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 40px; padding: 10px 22px;
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px; font-weight: 800; line-height: 1.05; letter-spacing: -1px;
+    background: linear-gradient(135deg, #e8e0d4 0%, #c9bfb0 40%, #7eb8c9 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 15px; color: #6b7f9e; font-weight: 300;
+    letter-spacing: 4px; text-transform: uppercase;
+  }
+
+  /* ===== MAP SECTION ===== */
+  .map-section {
+    position: relative; z-index: 2;
+    display: flex; gap: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .map-container {
+    flex: 1;
+    padding: 40px 20px 40px 50px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .map-svg { width: 100%; max-width: 600px; }
+
+  .map-legend {
+    width: 330px;
+    padding: 40px 50px 40px 25px;
+    display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    border-left: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .map-legend-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; color: #d4cec2; margin-bottom: 6px;
+  }
+
+  .legend-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .legend-item:last-child { border-bottom: none; }
+
+  .legend-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700;
+    color: #fff; flex-shrink: 0;
+  }
+
+  .legend-num.n1 { background: rgba(91,155,213,0.75); }
+  .legend-num.n2 { background: rgba(77,168,160,0.75); }
+  .legend-num.n3 { background: rgba(212,149,106,0.75); }
+  .legend-num.n4 { background: rgba(126,184,126,0.75); }
+  .legend-num.n5 { background: rgba(160,126,201,0.75); }
+  .legend-num.n6 { background: rgba(201,126,126,0.75); }
+
+  .legend-text { font-size: 13px; color: #8a9bb5; line-height: 1.4; }
+  .legend-text strong { color: #b8c4d4; font-weight: 600; display: block; font-size: 13px; }
+  .legend-text span { font-size: 11px; color: #6a7d96; }
+
+  .map-stats {
+    display: flex; gap: 24px; margin-top: 14px;
+    padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .stat-box { text-align: center; }
+
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 800; color: #7eb8c9;
+  }
+
+  .stat-label {
+    font-size: 10px; color: #5a6f8a;
+    letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px;
+  }
+
+  /* ===== DAY CARDS ===== */
+  .days-container {
+    position: relative; z-index: 2;
+    padding: 32px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+
+  .day-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 24px 26px;
+    position: relative; overflow: hidden;
+  }
+
+  .day-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%; border-radius: 4px 0 0 4px;
+  }
+
+  .day-card:nth-child(1)::before { background: linear-gradient(180deg, #5b9bd5, #3a7cc0); }
+  .day-card:nth-child(2)::before { background: linear-gradient(180deg, #4da8a0, #2d8a80); }
+  .day-card:nth-child(3)::before { background: linear-gradient(180deg, #d4956a, #b87a50); }
+  .day-card:nth-child(4)::before { background: linear-gradient(180deg, #7eb87e, #5a9a5a); }
+  .day-card:nth-child(5)::before { background: linear-gradient(180deg, #a07ec9, #8060aa); }
+  .day-card:nth-child(6)::before { background: linear-gradient(180deg, #c97e7e, #aa6060); }
+
+  .day-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px; font-weight: 800; line-height: 1;
+    opacity: 0.1; position: absolute; top: 14px; right: 18px;
+  }
+
+  .day-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 2.5px;
+    text-transform: uppercase; color: #8a9bb5; margin-bottom: 2px;
+  }
+
+  .day-date {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; color: #5a6f8a;
+  }
+
+  .day-route {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 700; color: #d4cec2;
+    margin: 10px 0; line-height: 1.3;
+  }
+
+  .day-highlights { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+
+  .day-highlights li {
+    font-size: 12.5px; line-height: 1.5; color: #8a9bb5;
+    padding-left: 16px; position: relative;
+  }
+
+  .day-highlights li::before {
+    content: ''; position: absolute; left: 0; top: 7px;
+    width: 5px; height: 5px; border-radius: 50%;
+  }
+
+  .day-card:nth-child(1) .day-highlights li::before { background: rgba(91,155,213,0.5); }
+  .day-card:nth-child(2) .day-highlights li::before { background: rgba(77,168,160,0.5); }
+  .day-card:nth-child(3) .day-highlights li::before { background: rgba(212,149,106,0.5); }
+  .day-card:nth-child(4) .day-highlights li::before { background: rgba(126,184,126,0.5); }
+  .day-card:nth-child(5) .day-highlights li::before { background: rgba(160,126,201,0.5); }
+  .day-card:nth-child(6) .day-highlights li::before { background: rgba(201,126,126,0.5); }
+
+  .tag {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 2px 9px; border-radius: 20px; margin-top: 8px;
+  }
+
+  .tag-drive { background: rgba(126,184,201,0.1); color: #7eb8c9; border: 1px solid rgba(126,184,201,0.2); }
+  .tag-hike { background: rgba(126,184,126,0.1); color: #7eb87e; border: 1px solid rgba(126,184,126,0.2); }
+  .tag-cruise { background: rgba(77,168,160,0.1); color: #4da8a0; border: 1px solid rgba(77,168,160,0.2); }
+  .tag-relax { background: rgba(160,126,201,0.1); color: #a07ec9; border: 1px solid rgba(160,126,201,0.2); }
+
+  .meta-row {
+    display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap;
+  }
+
+  .km-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: 'DM Sans', sans-serif; font-size: 11px; color: #5a6f8a;
+  }
+  .km-badge svg { width: 11px; height: 11px; fill: #5a6f8a; }
+
+  .overnight {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-family: 'DM Sans', sans-serif; font-size: 10px; color: #6a7d96;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px; padding: 2px 10px;
+  }
+
+  .tips-section {
+    position: relative; z-index: 2;
+    margin: 14px 60px 0;
+    padding: 24px 32px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+  }
+
+  .tips-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700; color: #d4cec2;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .tip-item { display: flex; gap: 10px; align-items: flex-start; }
+
+  .tip-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+    background: rgba(126,184,201,0.08);
+    border: 1px solid rgba(126,184,201,0.15);
+  }
+
+  .tip-text { font-size: 11.5px; line-height: 1.6; color: #7a8da6; }
+  .tip-text strong { display: block; color: #9aacbf; font-size: 11px; margin-bottom: 1px; }
+
+  .footer {
+    position: relative; z-index: 2;
+    padding: 24px 80px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #3a4d66; font-size: 11px; letter-spacing: 1px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* SVG map classes */
+  .island-outline {
+    fill: rgba(126,184,201,0.04);
+    stroke: rgba(126,184,201,0.18);
+    stroke-width: 1.2;
+  }
+
+  .route-line { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .route-glow { fill: none; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.1; }
+
+  .lake-fill { fill: rgba(90,160,190,0.15); stroke: rgba(90,160,190,0.25); stroke-width: 0.8; }
+  .mountain-icon { fill: none; stroke: rgba(255,255,255,0.18); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+
+  .map-label { font-family: 'Noto Sans SC','DM Sans',sans-serif; font-size: 11.5px; fill: #8a9bb5; font-weight: 600; }
+  .map-label-en { font-family: 'DM Sans',sans-serif; font-size: 8.5px; fill: #5a6f8a; font-style: italic; }
+  .map-day-badge { font-family: 'DM Sans',sans-serif; font-size: 9px; font-weight: 700; fill: #fff; }
+  .map-road-label { font-family: 'DM Sans',sans-serif; font-size: 7px; letter-spacing: 0.5px; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="header">
+    <div class="header-top">
+      <div class="flag-badge"><div class="flag-dot">🇳🇿</div><span>South Island Road Trip</span></div>
+      <div class="date-badge">2026.05.03 — 05.08 &nbsp;·&nbsp; 6天5晚</div>
+    </div>
+    <h1 class="main-title">新西兰南岛自驾精华之旅</h1>
+    <p class="subtitle">Sydney → Queenstown &nbsp;·&nbsp; 峡湾 × 冰川 × 雪山 × 秋湖</p>
+  </div>
+
+  <!-- ===== MAP + LEGEND ===== -->
+  <div class="map-section">
+    <div class="map-container">
+      <svg class="map-svg" viewBox="0 0 580 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="dotGlow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <marker id="arrowD1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6" fill="none" stroke="#5b9bd5" stroke-width="1.2"/>
+          </marker>
+          <marker id="arrowD2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6" fill="none" stroke="#4da8a0" stroke-width="1.2"/>
+          </marker>
+          <marker id="arrowD3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6" fill="none" stroke="#d4956a" stroke-width="1.2"/>
+          </marker>
+          <marker id="arrowD4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6" fill="none" stroke="#7eb87e" stroke-width="1.2"/>
+          </marker>
+          <marker id="arrowD5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6" fill="none" stroke="#a07ec9" stroke-width="1.2"/>
+          </marker>
+        </defs>
+
+        <!-- South Island outline -->
+        <path class="island-outline" d="
+          M 315,28 C 345,34 375,45 400,65 C 435,92 465,128 483,168
+          C 503,210 513,255 515,290 C 517,320 510,348 500,375
+          C 487,408 465,435 437,455 C 413,472 385,480 360,478
+          C 335,476 315,468 295,455 C 273,440 253,422 237,400
+          C 220,375 205,348 193,320 C 181,292 173,265 167,240
+          C 160,210 153,182 150,158 C 147,135 150,115 160,95
+          C 170,75 187,58 210,48 C 235,38 265,30 290,28 C 300,27 308,27 315,28 Z"/>
+
+        <!-- Lakes -->
+        <ellipse class="lake-fill" cx="275" cy="340" rx="16" ry="8" transform="rotate(-18 275 340)"/>
+        <ellipse class="lake-fill" cx="315" cy="278" rx="12" ry="5.5" transform="rotate(-20 315 278)"/>
+        <ellipse class="lake-fill" cx="405" cy="208" rx="13" ry="5.5" transform="rotate(8 405 208)"/>
+        <ellipse class="lake-fill" cx="373" cy="220" rx="14" ry="5" transform="rotate(-8 373 220)"/>
+        <ellipse class="lake-fill" cx="215" cy="378" rx="11" ry="20" transform="rotate(8 215 378)"/>
+
+        <!-- Mountain symbols -->
+        <path class="mountain-icon" d="M345,177 L357,155 L369,177"/>
+        <path class="mountain-icon" d="M358,179 L373,152 L388,179"/>
+        <path class="mountain-icon" d="M375,177 L387,160 L399,177"/>
+
+        <!-- ===== ROUTE LINES ===== -->
+        <!-- Day 1 glow + line: Queenstown → Te Anau -->
+        <path class="route-glow" stroke="#5b9bd5" d="M285,328 Q255,348 228,375"/>
+        <path class="route-line" stroke="#5b9bd5" stroke-dasharray="7,4" marker-end="url(#arrowD1)"
+              d="M285,328 Q255,348 228,375"/>
+
+        <!-- Day 2 glow + line: Te Anau → Milford Sound -->
+        <path class="route-glow" stroke="#4da8a0" d="M228,375 Q210,340 200,305"/>
+        <path class="route-line" stroke="#4da8a0" stroke-dasharray="7,4" marker-end="url(#arrowD2)"
+              d="M228,375 Q210,340 200,305"/>
+        <!-- Day 2 return: Milford → Queenstown (thinner, solid) -->
+        <path fill="none" stroke="#4da8a0" stroke-width="1.2" stroke-dasharray="3,5" opacity="0.5"
+              d="M200,305 Q215,345 228,375 Q258,355 285,328"/>
+
+        <!-- Day 3: Queenstown → Wanaka → Mt Cook -->
+        <path class="route-glow" stroke="#d4956a" d="M285,328 Q300,300 315,278 Q338,235 365,185"/>
+        <path class="route-line" stroke="#d4956a" stroke-dasharray="7,4" marker-end="url(#arrowD3)"
+              d="M285,328 Q300,300 315,278 Q338,235 365,185"/>
+
+        <!-- Day 4: Mt Cook → Tekapo → Wanaka -->
+        <path class="route-glow" stroke="#7eb87e" d="M365,185 Q388,198 403,203 Q370,240 315,278"/>
+        <path class="route-line" stroke="#7eb87e" stroke-dasharray="7,4" marker-end="url(#arrowD4)"
+              d="M365,185 Q388,198 403,203 Q370,240 315,278"/>
+
+        <!-- Day 5: Wanaka → Queenstown -->
+        <path class="route-glow" stroke="#a07ec9" d="M315,278 Q300,300 285,328"/>
+        <path class="route-line" stroke="#a07ec9" stroke-dasharray="7,4" marker-end="url(#arrowD5)"
+              d="M315,278 Q300,300 285,328"/>
+
+        <!-- ===== LOCATION MARKERS ===== -->
+
+        <!-- Queenstown (hub - larger) -->
+        <circle cx="285" cy="328" r="16" fill="rgba(126,184,201,0.08)" stroke="rgba(126,184,201,0.25)" stroke-width="1"/>
+        <circle cx="285" cy="328" r="8" fill="#7eb8c9" filter="url(#dotGlow)"/>
+        <circle cx="285" cy="328" r="3.5" fill="#fff"/>
+        <text x="285" y="316" class="map-label" text-anchor="middle" style="font-size:14px;fill:#c9dbe6;font-weight:700">皇后镇</text>
+        <text x="285" y="304" class="map-label-en" text-anchor="middle" style="font-size:9.5px">Queenstown ✈</text>
+
+        <!-- Te Anau -->
+        <circle cx="228" cy="375" r="6.5" fill="#5b9bd5" filter="url(#dotGlow)"/>
+        <circle cx="228" cy="375" r="2.8" fill="#fff"/>
+        <circle cx="214" cy="364" r="10" fill="rgba(91,155,213,0.85)"/>
+        <text x="214" y="367.5" class="map-day-badge" text-anchor="middle">D1</text>
+        <text x="228" y="393" class="map-label" text-anchor="middle">蒂阿瑙</text>
+        <text x="228" y="404" class="map-label-en" text-anchor="middle">Te Anau</text>
+
+        <!-- Milford Sound -->
+        <circle cx="200" cy="305" r="6.5" fill="#4da8a0" filter="url(#dotGlow)"/>
+        <circle cx="200" cy="305" r="2.8" fill="#fff"/>
+        <circle cx="186" cy="294" r="10" fill="rgba(77,168,160,0.85)"/>
+        <text x="186" y="297.5" class="map-day-badge" text-anchor="middle">D2</text>
+        <text x="172" y="317" class="map-label" text-anchor="end" style="fill:#b0d6d0">米尔福德峡湾</text>
+        <text x="172" y="329" class="map-label-en" text-anchor="end">Milford Sound</text>
+
+        <!-- Mt Cook -->
+        <circle cx="365" cy="185" r="6.5" fill="#d4956a" filter="url(#dotGlow)"/>
+        <circle cx="365" cy="185" r="2.8" fill="#fff"/>
+        <circle cx="352" cy="174" r="10" fill="rgba(212,149,106,0.85)"/>
+        <text x="352" y="177.5" class="map-day-badge" text-anchor="middle">D3</text>
+        <text x="383" y="180" class="map-label" style="fill:#d4c4b0">库克山</text>
+        <text x="383" y="191" class="map-label-en">Mt Cook 3724m</text>
+
+        <!-- Lake Tekapo -->
+        <circle cx="403" cy="203" r="5.5" fill="#7eb87e" filter="url(#dotGlow)"/>
+        <circle cx="403" cy="203" r="2.2" fill="#fff"/>
+        <circle cx="422" cy="195" r="10" fill="rgba(126,184,126,0.85)"/>
+        <text x="422" y="198.5" class="map-day-badge" text-anchor="middle">D4</text>
+        <text x="430" y="210" class="map-label" style="font-size:11px">蒂卡波湖</text>
+        <text x="430" y="221" class="map-label-en">Lake Tekapo</text>
+
+        <!-- Wanaka -->
+        <circle cx="315" cy="278" r="6.5" fill="#a07ec9" filter="url(#dotGlow)"/>
+        <circle cx="315" cy="278" r="2.8" fill="#fff"/>
+        <circle cx="335" cy="268" r="10" fill="rgba(160,126,201,0.85)"/>
+        <text x="335" y="271.5" class="map-day-badge" text-anchor="middle">D5</text>
+        <text x="336" y="283" class="map-label">瓦纳卡</text>
+        <text x="336" y="294" class="map-label-en">Wanaka</text>
+
+        <!-- Arrowtown tiny -->
+        <circle cx="300" cy="318" r="2.5" fill="rgba(160,126,201,0.4)"/>
+        <text x="310" y="315" class="map-label-en" style="font-size:7.5px;font-style:normal">箭镇</text>
+
+        <!-- Glenorchy D6 -->
+        <circle cx="255" cy="310" r="5" fill="#c97e7e" filter="url(#dotGlow)"/>
+        <circle cx="255" cy="310" r="2" fill="#fff"/>
+        <circle cx="243" cy="300" r="10" fill="rgba(201,126,126,0.85)"/>
+        <text x="243" y="303.5" class="map-day-badge" text-anchor="middle">D6</text>
+        <text x="232" y="314" class="map-label" text-anchor="end" style="font-size:10.5px">格林诺奇</text>
+        <text x="232" y="324" class="map-label-en" text-anchor="end">Glenorchy</text>
+        <!-- D6 route: Queenstown ↔ Glenorchy -->
+        <path class="route-glow" stroke="#c97e7e" d="M285,328 Q270,318 255,310"/>
+        <path class="route-line" stroke="#c97e7e" stroke-dasharray="7,4" d="M285,328 Q270,318 255,310"/>
+
+        <!-- Pukaki label -->
+        <text x="360" y="236" class="map-label-en" text-anchor="middle" style="font-size:8px">普卡基湖 L.Pukaki</text>
+
+        <!-- Christchurch ref -->
+        <circle cx="470" cy="152" r="3" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+        <text x="470" y="143" class="map-label-en" text-anchor="middle" style="font-size:8.5px;fill:#3d5570;font-style:normal">基督城 Christchurch</text>
+
+        <!-- Road labels -->
+        <text x="293" y="296" transform="rotate(-58 293 296)" class="map-road-label" fill="rgba(160,126,201,0.45)">Crown Range Rd</text>
+        <text x="208" y="342" transform="rotate(-75 208 342)" class="map-road-label" fill="rgba(77,168,160,0.4)">Milford Road</text>
+        <text x="350" y="248" transform="rotate(-48 350 248)" class="map-road-label" fill="rgba(212,149,106,0.35)">SH 8</text>
+        <text x="388" y="215" transform="rotate(12 388 215)" class="map-road-label" fill="rgba(126,184,126,0.35)">SH 80</text>
+
+        <!-- Compass -->
+        <g transform="translate(520,435)">
+          <circle r="18" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <line x1="0" y1="-13" x2="0" y2="13" stroke="rgba(255,255,255,0.1)" stroke-width="0.6"/>
+          <line x1="-13" y1="0" x2="13" y2="0" stroke="rgba(255,255,255,0.1)" stroke-width="0.6"/>
+          <polygon points="0,-11 -3,-4 3,-4" fill="rgba(126,184,201,0.5)"/>
+          <text x="0" y="-16" text-anchor="middle" style="font-family:'DM Sans';font-size:8px;fill:#5a6f8a;font-weight:600">N</text>
+        </g>
+
+        <!-- Scale -->
+        <line x1="445" y1="470" x2="520" y2="470" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <line x1="445" y1="467" x2="445" y2="473" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <line x1="520" y1="467" x2="520" y2="473" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <text x="482" y="483" text-anchor="middle" style="font-family:'DM Sans';font-size:8px;fill:#4a5d76">~100 km</text>
+      </svg>
+    </div>
+
+    <div class="map-legend">
+      <div class="map-legend-title">行程总览</div>
+      <div class="legend-item"><div class="legend-num n1">1</div><div class="legend-text"><strong>悉尼→皇后镇→蒂阿瑙</strong><span>机场取车 · 170km · 萤火虫洞</span></div></div>
+      <div class="legend-item"><div class="legend-num n2">2</div><div class="legend-text"><strong>蒂阿瑙→峡湾→皇后镇</strong><span>景观大道 · 峡湾游轮 · 天空缆车</span></div></div>
+      <div class="legend-item"><div class="legend-num n3">3</div><div class="legend-text"><strong>皇后镇→库克山</strong><span>皇冠山脉 · 普卡基湖 · 胡克步道</span></div></div>
+      <div class="legend-item"><div class="legend-num n4">4</div><div class="legend-text"><strong>库克山→蒂卡波→瓦纳卡</strong><span>塔斯曼冰川 · 好牧羊人教堂 · 三文鱼</span></div></div>
+      <div class="legend-item"><div class="legend-num n5">5</div><div class="legend-text"><strong>瓦纳卡→皇后镇</strong><span>孤树 · 皇冠山脉 · 箭镇秋叶</span></div></div>
+      <div class="legend-item"><div class="legend-num n6">6</div><div class="legend-text"><strong>皇后镇漫游→悉尼</strong><span>格林诺奇 · 湖畔漫步 · 晚班机返程</span></div></div>
+      <div class="map-stats">
+        <div class="stat-box"><div class="stat-val">1,330</div><div class="stat-label">总公里 KM</div></div>
+        <div class="stat-box"><div class="stat-val">6</div><div class="stat-label">天 DAYS</div></div>
+        <div class="stat-box"><div class="stat-val">7</div><div class="stat-label">景点 SPOTS</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DAY CARDS ===== -->
+  <div class="days-container">
+    <div class="day-card">
+      <div class="day-number">01</div>
+      <div><div class="day-label">Day 1</div><div class="day-date">5月3日 周日</div></div>
+      <div class="day-route">悉尼 → 皇后镇 → 蒂阿瑙</div>
+      <ul class="day-highlights">
+        <li>捷星航空飞抵皇后镇，机场取租车</li>
+        <li>沿6号→94号公路前往蒂阿瑙湖畔小镇</li>
+        <li>傍晚湖边散步，可选萤火虫洞夜游</li>
+      </ul>
+      <div class="meta-row">
+        <span class="km-badge"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>170km · 约2h</span>
+        <span class="overnight">🏨 住蒂阿瑙</span>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-number">02</div>
+      <div><div class="day-label">Day 2</div><div class="day-date">5月4日 周一</div></div>
+      <div class="day-route">蒂阿瑙 → 米尔福德峡湾 → 皇后镇</div>
+      <ul class="day-highlights">
+        <li>早起走米尔福德景观大道，经镜湖、荷马隧道</li>
+        <li>乘2h游轮巡游峡湾，观教冠峰、鲍文瀑布</li>
+        <li>偶遇海豹、海豚、峡湾企鹅</li>
+        <li>返回皇后镇，傍晚天空缆车赏夜景</li>
+      </ul>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="tag tag-cruise">🚢 峡湾游轮</span><span class="tag tag-drive">🚗 景观大道</span></div>
+      <div class="meta-row">
+        <span class="km-badge"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>全天 410km</span>
+        <span class="overnight">🏨 住皇后镇</span>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-number">03</div>
+      <div><div class="day-label">Day 3</div><div class="day-date">5月5日 周二</div></div>
+      <div class="day-route">皇后镇 → 普卡基湖 → 库克山</div>
+      <ul class="day-highlights">
+        <li>翻越皇冠山脉公路，壮阔山脊风光</li>
+        <li>途经奶蓝色普卡基湖，远眺雪山连绵</li>
+        <li>下午走胡克谷步道（5km，约3h往返）</li>
+        <li>三座吊桥 + 胡克冰川湖 + 库克山主峰</li>
+      </ul>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="tag tag-hike">🥾 胡克谷步道</span><span class="tag tag-drive">🚗 皇冠山脉</span></div>
+      <div class="meta-row">
+        <span class="km-badge"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>260km · 约3.5h</span>
+        <span class="overnight">🏨 住库克山/特威泽尔</span>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-number">04</div>
+      <div><div class="day-label">Day 4</div><div class="day-date">5月6日 周三</div></div>
+      <div class="day-route">库克山 → 蒂卡波湖 → 瓦纳卡</div>
+      <ul class="day-highlights">
+        <li>早晨塔斯曼冰川观景步道（短程40min）</li>
+        <li>普卡基湖畔品高山三文鱼刺身</li>
+        <li>蒂卡波湖打卡好牧羊人教堂</li>
+        <li>下午穿越麦肯齐地区抵达瓦纳卡</li>
+      </ul>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="tag tag-drive">🚗 湖区公路</span><span class="tag tag-relax">⛪ 好牧羊人教堂</span></div>
+      <div class="meta-row">
+        <span class="km-badge"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>330km · 约4h</span>
+        <span class="overnight">🏨 住瓦纳卡</span>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-number">05</div>
+      <div><div class="day-label">Day 5</div><div class="day-date">5月7日 周四</div></div>
+      <div class="day-route">瓦纳卡 → 皇后镇</div>
+      <ul class="day-highlights">
+        <li>上午瓦纳卡湖漫步，探访湖中孤树</li>
+        <li>可选 Puzzling World 迷幻世界</li>
+        <li>午后翻越皇冠山脉回皇后镇</li>
+        <li>下午箭镇赏秋叶 / TSS蒸汽船游湖</li>
+      </ul>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="tag tag-relax">🍂 秋色漫步</span></div>
+      <div class="meta-row">
+        <span class="km-badge"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>70km · 约1h</span>
+        <span class="overnight">🏨 住皇后镇</span>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-number">06</div>
+      <div><div class="day-label">Day 6</div><div class="day-date">5月8日 周五</div></div>
+      <div class="day-route">皇后镇漫游 → 悉尼</div>
+      <ul class="day-highlights">
+        <li>上午自驾前往格林诺奇，魔戒取景地，45min车程</li>
+        <li>沿瓦卡蒂普湖北岸公路，被称为最美湖畔公路</li>
+        <li>午后返回镇上，湖畔散步 / 咖啡馆小坐</li>
+        <li>下午还车，20:00 捷星航空返回悉尼 ✈️</li>
+      </ul>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="tag tag-relax">🎬 魔戒取景地</span><span class="tag tag-drive">🚗 最美湖畔公路</span></div>
+      <div class="meta-row">
+        <span class="km-badge"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>往返90km + 飞行3h</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div class="tips-section">
+    <div class="tips-title"><span style="font-size:17px">📋</span> 实用贴士</div>
+    <div class="tips-grid">
+      <div class="tip-item"><div class="tip-icon">🌡️</div><div class="tip-text"><strong>气温与穿搭</strong>5月白天5-12°C，库克山更冷。带保暖外套、防水衣和徒步鞋</div></div>
+      <div class="tip-item"><div class="tip-icon">🚗</div><div class="tip-text"><strong>自驾须知</strong>靠左行驶（与澳洲相同）。建议买全险，山区加油站少，提前加满</div></div>
+      <div class="tip-item"><div class="tip-icon">⚠️</div><div class="tip-text"><strong>路况查询</strong>米尔福德公路5月可能结冰，出发前查 NZTA。峡湾游轮提前在线预订</div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>TOTAL DRIVE ≈ 1,330 KM</span>
+    <span>2 TRAVELERS · SELF-DRIVE · JETSTAR SYD↔ZQN</span>
+    <span>AUTUMN 2026</span>
+  </div>
+
+</div>
+</body>
+</html>
