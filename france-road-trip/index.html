@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>法国自驾路线 · 2026 秋</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --card: #FFFFFF;
+    --card-hover: #FFFDF9;
+    --border: #E8E2D6;
+    --border-light: #F0EBE1;
+    --text: #3D3832;
+    --text-dim: #9B9286;
+    --text-bright: #1A1714;
+    --accent: #C4813C;
+    --accent-light: rgba(196,129,60,0.10);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    overflow: hidden;
+    background: linear-gradient(165deg, #FDF9F0 0%, #F7F2EA 30%, #EDE7DC 60%, #F5F0E8 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(196,129,60,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 15s ease-in-out infinite alternate;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(45,122,191,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 18s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(20px, -20px); }
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 8vw, 92px);
+    font-weight: 700;
+    color: var(--text-bright);
+    line-height: 1.08;
+    margin-bottom: 14px;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--text-dim);
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 52px;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .stat {
+    text-align: center;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-bright);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+    font-size: 11px;
+    letter-spacing: 2px;
+    opacity: 0; animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 36px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:.3} 50%{opacity:.8} }
+
+  .map-section {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: var(--text-bright);
+    margin-bottom: 48px;
+  }
+  .map-container {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .map-container::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 35% 55%, rgba(196,129,60,0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .map-svg { width: 100%; height: auto; }
+  .route-path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.2;
+    stroke-dasharray: 10, 7;
+    stroke-linecap: round;
+    opacity: 0.5;
+    animation: dashMove 30s linear infinite;
+  }
+  @keyframes dashMove { to { stroke-dashoffset: -500; } }
+  .city-dot { cursor: pointer; transition: transform 0.3s; }
+  .city-dot:hover { transform: scale(1.25); }
+  .city-label { font-family: 'Noto Sans SC'; font-size: 12px; fill: #1A1714; font-weight: 500; }
+  .city-label-en { font-family: 'Playfair Display', serif; font-size: 10px; fill: #9B9286; font-style: italic; }
+  .night-badge { font-family: 'DM Mono', monospace; font-size: 9px; fill: #C4813C; }
+
+  .itinerary-section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 24px 100px;
+  }
+  .day-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 28px 28px 28px 84px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+    opacity: 0; transform: translateY(16px);
+  }
+  .day-card.visible { opacity: 1; transform: translateY(0); }
+  .day-card:hover {
+    background: var(--card-hover);
+    border-color: rgba(196,129,60,0.25);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .day-num {
+    position: absolute; left: 24px; top: 26px;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; font-weight: 700;
+    color: var(--accent); line-height: 1;
+  }
+  .day-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--text-dim);
+    letter-spacing: 1px; margin-bottom: 5px;
+  }
+  .day-title {
+    font-size: 17px; font-weight: 500;
+    color: var(--text-bright);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .drive-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--accent);
+    background: var(--accent-light);
+    padding: 3px 10px; border-radius: 20px;
+    white-space: nowrap;
+    border: 1px solid rgba(196,129,60,0.15);
+  }
+  .day-desc { font-size: 14px; color: var(--text-dim); line-height: 1.85; }
+  .day-stay {
+    margin-top: 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--text-dim);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .stay-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.04);
+  }
+  .timeline-line {
+    position: absolute; left: 38px; top: 62px; bottom: -18px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--border), transparent);
+  }
+  .day-card:last-child .timeline-line { display: none; }
+
+  .summary {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .summary-card {
+    background: var(--card);
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s;
+  }
+  .summary-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .summary-card .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700; color: var(--text-bright);
+  }
+  .summary-card .stat-label {
+    font-size: 11px; color: var(--text-dim);
+    letter-spacing: 2px; text-transform: uppercase; margin-top: 6px;
+  }
+  .footer {
+    text-align: center;
+    padding: 40px 24px 60px;
+    font-size: 12px;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border-light);
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 600px) {
+    .hero-stats { gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .stat { padding: 12px 16px; }
+    .stat-num { font-size: 26px; }
+    .day-card { padding: 22px 18px 22px 66px; }
+    .day-num { left: 16px; font-size: 24px; }
+    .map-container { padding: 16px; }
+    .section-title { font-size: 26px; }
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-eyebrow">Road Trip · Autumn 2026</div>
+  <h1 class="hero-title">法国自驾<em>路线</em></h1>
+  <p class="hero-sub">Bordeaux — Marseille — Nice — Chamonix — Paris — Luxembourg</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">11</div><div class="stat-label">天</div></div>
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">城市</div></div>
+    <div class="stat"><div class="stat-num">~2,100</div><div class="stat-label">公里</div></div>
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">晚</div></div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>向下滑动</div>
+</section>
+
+<section class="map-section">
+  <div class="section-eyebrow">Route Overview</div>
+  <h2 class="section-title">路线总览</h2>
+  <div class="map-container">
+    <svg class="map-svg" viewBox="0 0 800 620" xmlns="http://www.w3.org/2000/svg">
+      <path d="M280,40 L350,30 L420,35 L500,50 L560,45 L610,60 L640,100 L680,130 L700,160 L720,200 L700,260 L710,310 L680,360 L650,400 L620,440 L580,480 L530,510 L480,530 L440,540 L400,535 L360,520 L310,510 L280,490 L240,460 L200,420 L180,380 L160,340 L140,280 L130,230 L140,180 L160,140 L190,100 L220,70 Z"
+            fill="rgba(196,129,60,0.03)" stroke="rgba(196,129,60,0.12)" stroke-width="1.5"/>
+      <text x="370" y="285" font-family="Playfair Display, serif" font-size="46" fill="rgba(0,0,0,0.04)" font-weight="700" font-style="italic">FRANCE</text>
+      <text x="690" y="220" font-family="Playfair Display, serif" font-size="15" fill="rgba(0,0,0,0.06)" font-style="italic">ITALIA</text>
+      <text x="540" y="32" font-family="Playfair Display, serif" font-size="13" fill="rgba(0,0,0,0.06)" font-style="italic">LUXEMBOURG</text>
+
+      <path class="route-path" d="M195,415 C250,430 350,470 480,490 L580,470 L650,410 L680,350 C710,280 710,240 680,200 L620,170 C560,160 500,140 450,120 L420,110 C380,105 350,90 380,70 L440,55 L520,48 L610,48"/>
+
+      <g class="city-dot" transform="translate(195,415)">
+        <circle r="18" fill="rgba(155,45,94,0.08)"/>
+        <circle r="7" fill="#9B2D5E" stroke="#fff" stroke-width="2.5"/>
+        <text class="city-label" x="20" y="-8">波尔多</text>
+        <text class="city-label-en" x="20" y="6">Bordeaux</text>
+        <text class="night-badge" x="20" y="20">2晚</text>
+      </g>
+      <g class="city-dot" transform="translate(480,490)">
+        <circle r="15" fill="rgba(45,122,191,0.08)"/>
+        <circle r="6" fill="#2D7ABF" stroke="#fff" stroke-width="2.5"/>
+        <text class="city-label" x="16" y="-8">马赛</text>
+        <text class="city-label-en" x="16" y="6">Marseille</text>
+        <text class="night-badge" x="16" y="20">1晚</text>
+      </g>
+      <g class="city-dot" transform="translate(580,470)">
+        <circle r="11" fill="rgba(196,129,60,0.08)"/>
+        <circle r="4.5" fill="#C4813C" stroke="#fff" stroke-width="2"/>
+        <text class="city-label" x="13" y="-5">戛纳</text>
+        <text class="city-label-en" x="13" y="8">Cannes</text>
+      </g>
+      <g class="city-dot" transform="translate(650,410)">
+        <circle r="15" fill="rgba(29,155,122,0.08)"/>
+        <circle r="6" fill="#1D9B7A" stroke="#fff" stroke-width="2.5"/>
+        <text class="city-label" x="16" y="-8">尼斯</text>
+        <text class="city-label-en" x="16" y="6">Nice</text>
+        <text class="night-badge" x="16" y="20">1晚</text>
+      </g>
+      <g transform="translate(680,380)">
+        <circle r="3.5" fill="#D4654A" stroke="#fff" stroke-width="1.5"/>
+        <text class="city-label-en" x="9" y="4" font-size="9">Monaco</text>
+      </g>
+      <g transform="translate(680,290)">
+        <circle r="3" fill="rgba(0,0,0,0.12)"/>
+        <text class="city-label-en" x="9" y="4" font-size="9" fill="rgba(0,0,0,0.25)">Torino</text>
+      </g>
+      <g class="city-dot" transform="translate(620,170)">
+        <circle r="18" fill="rgba(74,143,204,0.08)"/>
+        <circle r="7" fill="#4A8FCC" stroke="#fff" stroke-width="2.5"/>
+        <text class="city-label" x="-62" y="-12">霞慕尼</text>
+        <text class="city-label-en" x="-70" y="2">Chamonix</text>
+        <text class="night-badge" x="-46" y="16">2晚</text>
+      </g>
+      <g transform="translate(638,148)"><text font-size="16" fill="rgba(74,143,204,0.3)">⛰</text></g>
+      <g class="city-dot" transform="translate(380,70)">
+        <circle r="20" fill="rgba(212,101,74,0.08)"/>
+        <circle r="8" fill="#D4654A" stroke="#fff" stroke-width="2.5"/>
+        <text class="city-label" x="-50" y="-14">巴黎</text>
+        <text class="city-label-en" x="-46" y="0">Paris</text>
+        <text class="night-badge" x="-46" y="14">3晚</text>
+      </g>
+      <g class="city-dot" transform="translate(610,48)">
+        <circle r="15" fill="rgba(123,109,181,0.08)"/>
+        <circle r="6" fill="#7B6DB5" stroke="#fff" stroke-width="2.5"/>
+        <text class="city-label" x="-62" y="-14">卢森堡</text>
+        <text class="city-label-en" x="-74" y="0">Luxembourg</text>
+        <text class="night-badge" x="-50" y="14">1晚 ✈</text>
+      </g>
+
+      <g font-family="DM Mono, monospace" font-size="9" fill="rgba(196,129,60,0.55)">
+        <text x="315" y="466" transform="rotate(-4,315,466)">6.5h · 640km</text>
+        <text x="528" y="488" transform="rotate(-8,528,488)">2.5h</text>
+        <text x="662" y="305" transform="rotate(-72,662,305)">4.5h · 550km via Torino</text>
+        <text x="476" y="113" transform="rotate(3,476,113)">5.5h · 600km</text>
+        <text x="488" y="42" transform="rotate(2,488,42)">TGV 2h15</text>
+      </g>
+
+      <g transform="translate(28,545)">
+        <text font-family="DM Mono, monospace" font-size="9" fill="rgba(0,0,0,0.2)" letter-spacing="2">LEGEND</text>
+        <line x1="0" y1="18" x2="22" y2="18" stroke="#C4813C" stroke-width="2" stroke-dasharray="6,4" opacity="0.5"/>
+        <text x="30" y="22" font-family="Noto Sans SC" font-size="10" fill="rgba(0,0,0,0.3)">自驾路线</text>
+        <circle cx="9" cy="38" r="5" fill="#C4813C" stroke="#fff" stroke-width="2"/>
+        <text x="30" y="42" font-family="Noto Sans SC" font-size="10" fill="rgba(0,0,0,0.3)">住宿城市</text>
+        <circle cx="9" cy="56" r="3" fill="rgba(0,0,0,0.15)" stroke="#fff" stroke-width="1.5"/>
+        <text x="30" y="60" font-family="Noto Sans SC" font-size="10" fill="rgba(0,0,0,0.3)">途经 / 打卡</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="itinerary-section">
+  <div class="section-eyebrow">Day by Day</div>
+  <h2 class="section-title">逐日行程</h2>
+
+  <div class="day-card" data-delay="0"><div class="timeline-line"></div><div class="day-num">01</div>
+    <div class="day-date">9/26 FRI</div>
+    <div class="day-title">抵达波尔多</div>
+    <div class="day-desc">机场取车。水镜广场、圣凯瑟琳步行街、Cité du Vin 葡萄酒博物馆，河岸漫步调时差</div>
+    <div class="day-stay"><span class="stay-dot" style="background:#9B2D5E"></span>住 波尔多</div>
+  </div>
+
+  <div class="day-card" data-delay="1"><div class="timeline-line"></div><div class="day-num">02</div>
+    <div class="day-date">9/27 SAT</div>
+    <div class="day-title">波尔多周边自驾 + 接同伴</div>
+    <div class="day-desc">Saint-Émilion 酒庄品酒（UNESCO 世遗）或 Arcachon + Dune du Pilat 欧洲最高沙丘。晚上接两位同伴汇合</div>
+    <div class="day-stay"><span class="stay-dot" style="background:#9B2D5E"></span>住 波尔多</div>
+  </div>
+
+  <div class="day-card" data-delay="2"><div class="timeline-line"></div><div class="day-num">03</div>
+    <div class="day-date">9/28 SUN</div>
+    <div class="day-title">波尔多 → 马赛 <span class="drive-tag">🚗 6.5h · 640km</span></div>
+    <div class="day-desc">三人出发走 A62→A9→A7，下午 2-3 点到马赛。老港 Vieux-Port 闲逛，登 Notre-Dame de la Garde 看日落全景</div>
+    <div class="day-stay"><span class="stay-dot" style="background:#2D7ABF"></span>住 马赛</div>
+  </div>
+
+  <div class="day-card" data-delay="3"><div class="timeline-line"></div><div class="day-num">04</div>
+    <div class="day-date">9/29 MON</div>
+    <div class="day-title">马赛 → 戛纳 → 尼斯 <span class="drive-tag">🚗 2.5h · 200km</span></div>
+    <div class="day-desc">上午 Calanques 峡湾或 Le Panier 老区。午后沿蔚蓝海岸东行：戛纳影节宫 + La Croisette 打卡 → 傍晚到尼斯天使湾看日落</div>
+    <div class="day-stay"><span class="stay-dot" style="background:#1D9B7A"></span>住 尼斯</div>
+  </div>
+
+  <div class="day-card" data-delay="4"><div class="timeline-line"></div><div class="day-num">05</div>
+    <div class="day-date">9/30 TUE</div>
+    <div class="day-title">尼斯 + 摩纳哥 → 霞慕尼 <span class="drive-tag">🚗 4.5h · 550km via Torino</span></div>
+    <div class="day-desc">上午尼斯老城 + 城堡山。中午前去摩纳哥蒙特卡洛赌场 + 王宫打卡。午饭后经都灵 → 勃朗峰隧道 → 傍晚抵霞慕尼</div>
+    <div class="day-stay"><span class="stay-dot" style="background:#4A8FCC"></span>住 霞慕尼</div>
+  </div>
+
+  <div class="day-card" data-delay="5"><div class="timeline-line"></div><div class="day-num">06</div>
+    <div class="day-date">10/1 WED</div>
+    <div class="day-title">⛰ 霞慕尼 · 完整一天</div>
+    <div class="day-desc">上午缆车登 Aiguille du Midi（3842m），勃朗峰近距离。下午 Mer de Glace 冰川小火车或 Lac Blanc 徒步。晚上萨瓦奶酪火锅。山顶约 -5°C，备厚外套</div>
+    <div class="day-stay"><span class="stay-dot" style="background:#4A8FCC"></span>住 霞慕尼</div>
+  </div>
+
+  <div class="day-card" data-delay="6"><div class="timeline-line"></div><div class="day-num">07</div>
+    <div class="day-date">10/2 THU</div>
+    <div class="day-title">霞慕尼 → 巴黎 · 还车 <span class="drive-tag">🚗 5.5h · 600km</span></div>
+    <div class="day-desc">早上出发 A40→A6，下午到巴黎还车（建议巴黎里昂站附近门店）。傍晚塞纳河散步，铁塔亮灯夜景</div>
+    <div class="day-stay"><span class="stay-dot" style="background:#D4654A"></span>住 巴黎</div>
+  </div>
+
+  <div class="day-card" data-delay="7"><div class="timeline-line"></div><div class="day-num">08</div>
+    <div class="day-date">10/3 FRI</div>
+    <div class="day-title">巴黎 Day 1</div>
+    <div class="day-desc">卢浮宫（提前约票）→ 塞纳河游船 → 铁塔登顶看巴黎全景</div>
+    <div class="day-stay"><span class="stay-dot" style="background:#D4654A"></span>住 巴黎</div>
+  </div>
+
+  <div class="day-card" data-delay="8"><div class="timeline-line"></div><div class="day-num">09</div>
+    <div class="day-date">10/4 SAT</div>
+    <div class="day-title">巴黎 Day 2</div>
+    <div class="day-desc">凯旋门 + 香榭丽舍 → 下午可去 La Vallée Village 奥莱（RER A 直达 40min，110 家品牌折扣店）或蒙马特圣心堂</div>
+    <div class="day-stay"><span class="stay-dot" style="background:#D4654A"></span>住 巴黎</div>
+  </div>
+
+  <div class="day-card" data-delay="9"><div class="timeline-line"></div><div class="day-num">10</div>
+    <div class="day-date">10/5 SUN</div>
+    <div class="day-title">巴黎 Day 3 → 卢森堡 <span class="drive-tag">🚄 TGV 2h15</span></div>
+    <div class="day-desc">上午圣母院 / 玛黑区 / 奥赛博物馆。下午 TGV 从 Paris Est → Luxembourg（约 2h15），傍晚到达</div>
+    <div class="day-stay"><span class="stay-dot" style="background:#7B6DB5"></span>住 卢森堡</div>
+  </div>
+
+  <div class="day-card" data-delay="10"><div class="day-num">11</div>
+    <div class="day-date">10/6 MON</div>
+    <div class="day-title">✈ 卢森堡 → 香港</div>
+    <div class="day-desc">早起赶飞机回港</div>
+  </div>
+</section>
+
+<section class="summary">
+  <div class="section-eyebrow">Trip Summary</div>
+  <h2 class="section-title">费用预估（4人分摊）</h2>
+  <div class="summary-grid">
+    <div class="summary-card"><div class="stat-num">€150</div><div class="stat-label">高速过路费</div></div>
+    <div class="summary-card"><div class="stat-num">€250</div><div class="stat-label">油费</div></div>
+    <div class="summary-card"><div class="stat-num">€50</div><div class="stat-label">勃朗峰隧道</div></div>
+    <div class="summary-card"><div class="stat-num">€80</div><div class="stat-label">异地还车费</div></div>
+    <div class="summary-card"><div class="stat-num">€35</div><div class="stat-label">TGV 巴黎→卢森堡</div></div>
+    <div class="summary-card"><div class="stat-num">2,100</div><div class="stat-label">总里程 KM</div></div>
+  </div>
+</section>
+
+<div class="footer">法国自驾 2026 · 波尔多 → 南法 → 霞慕尼 → 巴黎 → 卢森堡</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = parseInt(entry.target.dataset.delay || 0) * 80;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.day-card').forEach(card => observer.observe(card));
+</script>
+</body>
+</html>
